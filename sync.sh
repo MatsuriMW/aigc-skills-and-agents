@@ -16,9 +16,9 @@ ss_skill() {
 }
 
 mkdir -p "$R/skills"
-# character-sheet、peiyin、virgin-vs-chad、eagle-assets 自制；语言设计 yuyan-sheji 在独立仓库 ai-character-voice-skill；eagle-assets 只导出脚本和说明，素材图在我的 Eagle 库里，不进仓库；cinematic-director 改自 wuwangzhang1216/DirectorSKILL（MIT）
+# character-sheet、peiyin、virgin-vs-chad、eagle-assets、multi-platform-publish 自制；语言设计 yuyan-sheji 在独立仓库 ai-character-voice-skill；eagle-assets 只导出脚本和说明，素材图在我的 Eagle 库里，不进仓库；cinematic-director 改自 wuwangzhang1216/DirectorSKILL（MIT）
 # virgin-vs-chad 的角色图不在 skill 目录里（出处和许可各不相同），导出的只有脚本和说明
-for s in cinematic-director peiyin virgin-vs-chad eagle-assets; do
+for s in cinematic-director peiyin virgin-vs-chad eagle-assets multi-platform-publish; do
   src=$(ss_skill $s) || exit 1
   rsync -a --delete $EX "$src/" "$R/skills/$s/"
 done

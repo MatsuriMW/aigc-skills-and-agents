@@ -9,6 +9,7 @@
 - **Eagle 音效（eagle-sfx）**：做片子时从 [Eagle](https://eagle.cool) 素材库的音效包里挑转场声、重击和拟音，量出每个音效最响的一下在第几秒，对在剪辑点上。
 - **配音（peiyin）**：默认用本机的 VoxCPM2 把口播稿配成音频，不花钱、稿子不出电脑；每段生成后过声音门禁，不过就换种子重来，整条拼好再过一次；出每段音频、整条音轨、字幕和每段的时长表，改稿后只重做改过的段。MiniMax 云端合成作为可选后端保留。
 - **欧美梗图（virgin-vs-chad）**：做 Virgin vs Chad 对比图、Yes Chad 回怼图这类简陋低幼风的配图，角色用经典梗图的原图，字和线用 SVG。
+- **多平台视频发布（multi-platform-publish）**：把做好的中英文成片一次准备好草稿发到 B 站、YouTube、推特 / X、TikTok、抖音和小红书：自动按语言匹配视频与对应比例封面（推特/B站/小红书/抖音发中文，YouTube/TikTok 发英文，缺英文版先停下来问）、无损封装 MP4 faststart、检查文案禁符与字数上限，通过 Ego Lite 准备所有平台草稿并默认停在最终发布按钮前，人工拍板后再单次发布。
 - **aigc-workspace**：把上面这些串起来的工作区规则文件。
 
 角色设计（juese-sheji）原来也在这里，内容越做越多，已经拆到独立仓库 [ai-character-design-skill](https://github.com/MatsuriMW/ai-character-design-skill)，这里不再留副本。
@@ -26,6 +27,7 @@
 | [eagle-sfx](skills/eagle-sfx)（Eagle 音效） | 从 Eagle 里的一整包音效（我的是一万四千多个、三百多个文件夹）里给视频挑音效：看文件夹树，按文件夹、关键词、时长筛，名字和文件夹名一起搜，支持「键盘 OR 打字」和「脚步 -雪」这样的写法。用 ffmpeg 量出每个音效最响的一下在第几秒、听得见的那一段有多长，分成打击、掠过、上升三种形状；导出时把文件拷进工程，并写一份记着这些数的 `sfx.json`，照着它就能把峰值钉在目标帧上。量过的数会记下来，文件在 iCloud 上没下载的会标出来、用到时才下载。对 Eagle 只读 | ★ 和我的音效库绑得深，适合参考着改 | Eagle（开着）、Python 3、ffmpeg；Eagle 里要有一个放音效的文件夹。仓库里不带任何音效文件 |
 | [peiyin](skills/peiyin)（配音：本机 VoxCPM2，MiniMax 可选） | 给视频配音。默认用本机的 VoxCPM2（mlx-audio）：整篇稿子按空行分段（标题、引用、表格、`【画面：…】` 自动跳过，`--only` 只念某一章），每段再切成不超过 100 字的生成块。每块生成后裁掉说完多出来的气声，过声音门禁（嗡声和单频线、停顿不够安静、削波、语速、Whisper 对稿，同音字按拼音放行），不过就换种子，3 次都不过就停下报告；整条拼好再过一次门禁，不过不出全片。产出每段的 wav 和 srt、整条音轨、`manifest.json`（每段的起点和时长，剪辑和 Remotion 对时间用），改稿后只重做改过的块。声音库：一句话描述造声音，或者用自己的录音（DeepFilterNet3 降噪、裁到句末），入库前先查参考，再试念一段过门禁：实测有的音色参考已经很干净，克隆出来整条仍有 50 Hz 嗡声。门禁、分段、对稿、参考清洗搬自 [sweety-handdraw-video](https://github.com/threerocks/sweety-handdraw-video)（MIT）。MiniMax 后端保留：查音色、复刻、估价 | ★★ 本机后端在 M3 Max 上实测过，要 Apple Silicon，第一次要下约 5 GB 模型；MiniMax 后端还没用真密钥跑过 | 本机：Apple Silicon 的 Mac、一个 Python 3.12 环境（mlx-audio 0.5.8 等，SKILL.md 里有一行安装命令）、ffmpeg。MiniMax：Python 3（只用标准库）、接口密钥 |
 | [virgin-vs-chad](skills/virgin-vs-chad)（欧美梗图） | 四种格式：Virgin vs Chad 对比（左右两个角色各一圈标注、底下一句结论）、Yes Chad 回怼（一方说一大段，Chad 只回「Yes.」）、单角色标注、Impact 上下字。写一份 JSON 描述，脚本把标题、标注、指引线写进 SVG（中文不乱码、每条标注能单独改），用 Chrome 渲染成 PNG。SKILL.md 里写了哪个角色适合表达什么、标注怎么写才好笑 | ★ 角色图要自己准备，适合参考着改 | Python 3、Chrome、ImageMagick；Eagle 里一个放梗图角色原图的文件夹。仓库里不带角色图 |
+| [multi-platform-publish](skills/multi-platform-publish)（多平台视频发布） | 编排跨平台视频分发：按语言自动分流（推特/B站/小红书/抖音发中文版，YouTube/TikTok 发英文版；目标含英文平台但缺英文版时停下确认）、严格配对中英文与各平台封面比例、无损检查/重封装 MP4 `faststart`、校验 YouTube 简介禁符与各平台字数上限，并通过 Ego Lite 准备草稿（自带 X 与 TikTok 发布脚本，B 站/YouTube/抖音/小红书/视频号复用 `video-publisher`）。默认停在最终发布按钮前，只有明确授权后才解除页面守卫单次发布 | ★★ B 站、YouTube、X、TikTok 已在真实账号跑通 | Ego Lite（`ego-browser`）、Node.js ≥ 18、ffmpeg；发 B 站 / YouTube / 抖音 / 小红书 / 视频号另需安装 [oil-oil/video-publisher-skill](https://github.com/oil-oil/video-publisher-skill)（MIT） |
 
 ## Agents
 
@@ -33,7 +35,7 @@
 |---|---|---|---|
 | [aigc-workspace](agents/aigc-workspace) | AI 短片前期工作区的规则文件（`CLAUDE.md`）：目录怎么分（角色设定板、短片项目、参考资料）、从剧本到分镜、角色设计、角色设定板再到按模型写 prompt 的几个 skill 怎么分工、产出存在哪、版本怎么编号 | ★ 和我的目录约定绑得深，适合参考 | 上面的 skill；[角色设计](https://github.com/MatsuriMW/ai-character-design-skill) |
 
-工作区里还用到两个原样下载的第三方 skill，这里不收录，需要的话去原仓库装：按具体模型写生图 / 生视频 prompt 的 `image` 和 `video`，来自 [smixs/visual-skills](https://github.com/smixs/visual-skills)（CC-BY-4.0）。
+工作区里还用到几个原样下载的第三方 skill，这里不收录，需要的话去原仓库装：按具体模型写生图 / 生视频 prompt 的 `image` 和 `video`，来自 [smixs/visual-skills](https://github.com/smixs/visual-skills)（CC-BY-4.0）；以及供 `multi-platform-publish` 调用 B 站 / YouTube / 抖音 / 小红书 / 视频号上传的 [oil-oil/video-publisher-skill](https://github.com/oil-oil/video-publisher-skill)（MIT）。
 
 ## 角色设定板
 
@@ -197,7 +199,7 @@ SKILL.md 里还有一张表，写的是画面上的哪种动作配哪种声音�
 
 ## 许可
 
-我自己写的 skill（character-sheet、古典式配图、eagle-assets、eagle-sfx、peiyin、virgin-vs-chad、语言设计）和 aigc-workspace 的规则文件按 [CC BY-NC-SA 4.0](LICENSE)（署名-非商业性使用-相同方式共享）发布，每个 skill 目录里的 `LICENSE.md` 有中文说明：
+我自己写的 skill（character-sheet、古典式配图、eagle-assets、eagle-sfx、peiyin、virgin-vs-chad、multi-platform-publish、语言设计）和 aigc-workspace 的规则文件按 [CC BY-NC-SA 4.0](LICENSE)（署名-非商业性使用-相同方式共享）发布，每个 skill 目录里的 `LICENSE.md` 有中文说明：
 
 - 可以免费用、转载、改编，要写明原作者「马自立（MatsuriMW）」和出处链接，改编后的版本用同一个协议发布。
 - 不能拿 skill 本身去卖：付费下载、打包进付费课程或资料包、在付费 skill 市场转售都不行。
